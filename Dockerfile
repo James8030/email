@@ -1,4 +1,11 @@
-FROM python:3.11-slim-bullseye
-COPY . /opt/holehe
-WORKDIR /opt/holehe
-RUN python3 setup.py install
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY . .
+
+RUN pip install --no-cache-dir holehe fastapi uvicorn
+
+EXPOSE 8080
+
+CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8080"]
